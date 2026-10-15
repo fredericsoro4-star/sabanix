@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS Sabanix
+USE Sabanix;
+CREATE TABLE utilisateurs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    mot_de_passe VARCHAR(255) NOT NULL,
+    token VARCHAR(255) DEFAULT NULL,
+    role ENUM('admin', 'utilisateur') DEFAULT 'utilisateur',
+    date_inscription TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

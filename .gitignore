@@ -1,0 +1,9 @@
+# Clés et secrets : ne jamais publier sur un dépôt public
+*.pem
+.env
+
+# Fichiers du système / de l'éditeur
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
