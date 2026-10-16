@@ -38,3 +38,4 @@ docker run -d -p 80:80 --restart unless-stopped USERNAME/sabanix:v1
 
 - Membre 1
 - Membre 2
+- Soro Desire : tests et deploiement
