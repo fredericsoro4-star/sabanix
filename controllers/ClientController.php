@@ -1,37 +1,59 @@
 <?php
-require_once 'Models/clients.php'; 
+require_once __DIR__ . '/../models/clients.php';
 
 class ClientController {
 
     public $client;
     public $message = '';
-    
+    public $linkBase = 'router.php?c=ClientController&a=';
+
     public function __construct() {
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
-        $this->client = new Client();
+        // Le modèle (et donc la BDD) n'est chargé que lorsqu'une action en a réellement besoin.
+        $this->client = null;
+    }
+
+    private function model() {
+        if ($this->client === null) {
+            $this->client = new Client();
+        }
+        return $this->client;
     }
 public function inscription() {
 
     if (isset($_POST['btn_inscription'])) {
 
-        $this->client->nom      = $_POST['sai_nom'] ?? '';
-        $this->client->email    = $_POST['sai_email'] ?? '';
-        $this->client->password = $_POST['sai_password'] ?? '';
-        $this->client->role     = $_POST['sai_role'] ?? 'utilisateur';
+        $client = $this->model();
 
-        $this->client->token = bin2hex(random_bytes(32));
+        $client->nom      = trim($_POST['sai_nom'] ?? '');
+        $client->email    = trim($_POST['sai_email'] ?? '');
+        $client->password = $_POST['sai_password'] ?? '';
+        $client->role     = $_POST['sai_role'] ?? 'utilisateur';
 
-        if (empty($this->client->nom) || empty($this->client->email) || empty($this->client->password)) {
+        $confirmation = $_POST['password_confirm'] ?? '';
+
+        if ($client->nom === '' || $client->email === '' || $client->password === '') {
             $this->message = "❌ Tous les champs obligatoires doivent être remplis";
+
+        } elseif (!filter_var($client->email, FILTER_VALIDATE_EMAIL)) {
+            $this->message = "❌ L'adresse email n'est pas valide";
+
+        } elseif (strlen($client->password) < 6) {
+            $this->message = "❌ Le mot de passe doit contenir au moins 6 caractères";
+
+        } elseif ($client->password !== $confirmation) {
+            $this->message = "❌ Les deux mots de passe ne correspondent pas";
 
         } else {
 
-            if ($this->client->Ajouterclients()) {
+            $client->token = bin2hex(random_bytes(32));
+
+            if ($client->Ajouterclients()) {
 
                 // ✔️ On récupère l'utilisateur nouvellement inscrit
-                $user = $this->client->connexionAfterRegister();
+                $user = $client->connexionAfterRegister();
 
                 if ($user && is_object($user)) {
 
@@ -43,10 +65,10 @@ public function inscription() {
                         'token' => $user->token
                     ];
 
-                    $_SESSION['success_message'] = "✅ Inscription réussie !";
+                    $_SESSION['success_message'] = "✅ Inscription réussie ! Bienvenue " . htmlspecialchars($user->nom, ENT_QUOTES, 'UTF-8') . ".";
 
-                    // ✔️ Redirection
-                    $this->redirect('../index.php');
+                    // ✔️ Redirection vers l'accueil
+                    $this->redirect(BASE_URL . '/index.php');
 
                 } else {
                     $this->message = "Inscription OK mais connexion automatique impossible.";
@@ -58,24 +80,26 @@ public function inscription() {
         }
     }
 
-    include "views/authantification/inscription.php";
+    $message = $this->message;
+    include ROOT_PATH . "/views/authantification/inscription.php";
 }
 
     public function connexion() {
 
         if (isset($_POST['btn_connexion'])) {
 
-            $email = $_POST['sai-identifiant'] ?? '';
+            $email = trim($_POST['sai-identifiant'] ?? '');
             $password = $_POST['sai_password'] ?? '';
 
-            if (empty($email) || empty($password)) {
+            if ($email === '' || $password === '') {
                 $this->message = "❌ Tous les champs sont obligatoires";
             } else {
 
-                $this->client->email = $email;
-                $this->client->password = $password;
+                $client = $this->model();
+                $client->email = $email;
+                $client->password = $password;
 
-                $user = $this->client->connexion();
+                $user = $client->connexion();
 
                 if ($user && is_object($user)) {
 
@@ -87,11 +111,10 @@ public function inscription() {
                         'token' => $user->token
                     ];
 
-                    if ($user->role == 'admin') {
-                        $this->redirect('../Admin/dashboard.php');
-                    } else {
-                        $this->redirect('../index.php');
-                    }
+                    $_SESSION['success_message'] = "✅ Bon retour parmi nous, " . htmlspecialchars($user->nom, ENT_QUOTES, 'UTF-8') . " !";
+
+                    // Pas encore de tableau de bord admin dans le projet : on renvoie tout le monde à l'accueil.
+                    $this->redirect(BASE_URL . '/index.php');
 
                 } else {
                     $this->message = "❌ Identifiants incorrects";
@@ -99,7 +122,8 @@ public function inscription() {
             }
         }
 
-        include "views/authantification/connexion.php";
+        $message = $this->message;
+        include ROOT_PATH . "/views/authantification/connexion.php";
     }
 
     public function deconnexion() {
@@ -116,7 +140,8 @@ public function inscription() {
 
         session_destroy();
 
-        $this->redirect('../views/authantification/connexion.php');
+        // On renvoie vers la page de connexion via le contrôleur (pas la vue brute)
+        $this->redirect(BASE_URL . '/router.php?c=ClientController&a=connexion');
     }
 
     private function redirect($url) {

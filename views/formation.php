@@ -101,9 +101,9 @@
     <nav class="navbar navbar-expand-lg">
         <div class="container">
             
-            <a class="navbar-brand" href="index.html">
+            <a class="navbar-brand" href="../index.php">
                 <i class="">
-                          <img src="../images/logo.png" alt="" width="100">
+                          <img src="../images/logo.png" alt="Logo Sabanix" width="100">
                         </i>
                 <span>Sabanix</span>
             </a>
@@ -117,12 +117,14 @@
 
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-lg-5 me-lg-auto">
-                    <li class="nav-item"><a class="nav-link" href="#top">Accueil</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#formations">Mes souscriptions</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.php">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="formation.php">Formations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mes-souscriptions.php">Mes souscriptions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../rdv.php">Rendez-vous</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.php">Contact</a></li>
                 </ul>
 
-                <a href="connexion.php" class="navbar-icon bi-person d-none d-lg-block"></a>
+                <a href="../router.php?c=ClientController&a=connexion" class="navbar-icon bi-person d-none d-lg-block"></a>
             </div>
         </div>
     </nav>
@@ -241,7 +243,7 @@
                                         🎓 Certificat inclus ✅
                                     </p>
 
-                                    <a href="sosription.php" class="custom-btn mt-2 d-inline-block">Souscrire</a>
+                                    <a href="souscription.php" class="custom-btn mt-2 d-inline-block">Souscrire</a>
                                 </div>
 
                                 <span class="badge bg-advertising rounded-pill ms-md-auto mt-2">Essentiel</span>
@@ -261,30 +263,33 @@
             <div class="row text-center text-md-start">
 
                 <div class="col-lg-3 col-12 mb-4">
-                    <a class="navbar-brand mx-auto mx-md-0" href="index.html">
+                    <a class="navbar-brand mx-auto mx-md-0" href="../index.php">
                         <i class="">
-                          <img src="../images/logo.png" alt="" width="100">
+                          <img src="../images/logo.png" alt="Logo Sabanix" width="100">
                         </i>
                         <span>Sabanix</span>
                     </a>
                 </div>
 
                 <div class="col-lg-3 col-md-4 col-12">
-                    <h6 class="fw-bold">Liens utiles</h6>
+                    <h6 class="fw-bold">Navigation</h6>
                     <ul class="site-footer-links list-unstyled">
-                        <li><a href="#">Accueil</a></li>
-                        <li><a href="#formations">Formations</a></li>
-                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="../index.php">Accueil</a></li>
+                        <li><a href="formation.php">Formations</a></li>
+                        <li><a href="../rdv.php">Rendez-vous</a></li>
+                        <li><a href="contact.php">Contact</a></li>
                     </ul>
                 </div>
 
                 <div class="col-lg-3 col-md-4 col-12">
                     <h6 class="fw-bold">Contact</h6>
+                    <p><a href="tel:+2250713698364">07-13-69-83-64</a></p>
                     <p><a href="mailto:sabanix0.1@gmail.com">sabanix0.1@gmail.com</a></p>
                 </div>
 
                 <div class="col-lg-3 col-md-4 col-12">
                     <p class="text-white">Innovant. Efficace. Certifiant.</p>
+                    <p class="copyright-text mt-2">Copyright © <?php echo date('Y'); ?> Sabanix. Tous droits réservés.</p>
                 </div>
 
             </div>

@@ -96,6 +96,12 @@
     <form class="form-container" action="#" method="POST">
         <h3>Inscription</h3>
 
+        <?php if (!empty($message)): ?>
+            <p style="background:#fff0f0; color:#c0392b; font-size:13px; padding:10px; border-radius:6px; margin-bottom:15px;">
+                <?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?>
+            </p>
+        <?php endif; ?>
+
         <label>Nom</label>
         <input type="text" name="sai_nom" required>
 
@@ -103,10 +109,10 @@
         <input type="email" name="sai_email" required>
 
         <label>Mot de passe</label>
-        <input type="password" name="sai_password" required>
+        <input type="password" name="sai_password" minlength="6" required>
 
         <label>Confirmer le mot de passe</label>
-        <input type="password" name="password_confirm" required>
+        <input type="password" name="password_confirm" minlength="6" required>
 
         <!-- rôle optionnel, par défaut 'utilisateur' -->
         <input type="hidden" name="sai_role" value="utilisateur">
@@ -114,7 +120,11 @@
         <button type="submit" name="btn_inscription">S’inscrire</button>
 
         <div class="link-login">
-            Déjà inscrit ? <a href="connexion">Connexion</a>
+            Déjà inscrit ? <a href="<?php echo BASE_URL; ?>/router.php?c=ClientController&a=connexion">Connexion</a>
+        </div>
+
+        <div class="link-login">
+            <a href="<?php echo BASE_URL; ?>/index.php">← Retour à l'accueil</a>
         </div>
     </form>
 

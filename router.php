@@ -6,6 +6,9 @@ error_reporting(E_ALL);
 // Définir le chemin racine
 define('ROOT_PATH', __DIR__);
 
+// URL de base du site (marche à la racine comme dans un sous-dossier local)
+define('BASE_URL', rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\'));
+
 // Autoloader pour les modèles
 spl_autoload_register(function ($class_name) {
     $file = ROOT_PATH . '/models/' . strtolower($class_name) . '.php';

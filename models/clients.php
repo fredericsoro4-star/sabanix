@@ -10,14 +10,11 @@ class client
 
     public function __construct()
     {
-        require "databases/connexion.php";
-        
-    
+        require __DIR__ . '/../databases/connexion.php';
     }
 
     public function Ajouterclients()
     {
-        $this->token = sprintf('%06d', random_int(0, 999999));
         $this->password = password_hash($this->password, PASSWORD_DEFAULT);
 
         $req = $this->con->prepare('

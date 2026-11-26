@@ -97,8 +97,14 @@
     <form class="form-container" action="#" method="POST">
         <h3>Connexion</h3>
 
-        <label>Email ou Numéro</label>
-        <input type="text" name="sai-identifiant" placeholder="Entrez votre email ou numéro" required>
+        <?php if (!empty($message)): ?>
+            <p style="background:#fff0f0; color:#c0392b; font-size:13px; padding:10px; border-radius:6px; margin-bottom:15px;">
+                <?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?>
+            </p>
+        <?php endif; ?>
+
+        <label>Email</label>
+        <input type="email" name="sai-identifiant" placeholder="Entrez votre email" required>
 
         <label>Mot de passe</label>
         <input type="password" name="sai_password" required>
@@ -106,7 +112,11 @@
         <button type="submit" name="btn_connexion">Se connecter</button>
 
         <div class="link-signup">
-            Pas encore de compte ? <a href="inscription.php">Créer un compte</a>
+            Pas encore de compte ? <a href="<?php echo BASE_URL; ?>/router.php?c=ClientController&a=inscription">Créer un compte</a>
+        </div>
+
+        <div class="link-signup">
+            <a href="<?php echo BASE_URL; ?>/index.php">← Retour à l'accueil</a>
         </div>
     </form>
 

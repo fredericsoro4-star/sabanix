@@ -14,7 +14,8 @@ if (session_status() === PHP_SESSION_NONE) {
         <meta name="description" content="">
         <meta name="author" content="">
 
-        <title>Topic Listing Bootstrap 5 Template</title>
+        <title>Sabanix — Développement, matériel informatique & formations</title>
+        <meta name="description" content="Sabanix, ESN basée à Bouaké : création de sites web, logiciels sur mesure, vente de matériel informatique et formations certifiantes.">
 
         <!-- CSS FILES -->        
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,8 +31,6 @@ if (session_status() === PHP_SESSION_NONE) {
         <link href="css/templatemo-topic-listing.css" rel="stylesheet">  
 
         <link href="css/style.css" rel="stylesheet">  
-         <link href="css/templatemo-topic-listing.css" rel="stylesheet">
-        <link href="css/style.css" rel="stylesheet">
 
         <!-- FAVICON -->
         <link rel="icon" href="images/favicon.ico" sizes="any">
@@ -40,8 +39,6 @@ if (session_status() === PHP_SESSION_NONE) {
         <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
         <link rel="icon" type="image/png" sizes="192x192" href="images/android-chrome-192x192.png">
         <link rel="icon" type="image/png" sizes="512x512" href="images/android-chrome-512x512.png">
-
-        <link rel="stylesheet" href="css/styles.css">  
 
         <!-- AMELIORATION AFFICHAGE DES IMAGES -->
         <style>
@@ -154,16 +151,16 @@ https://templatemo.com/tm-590-topic-listing
 
             <nav class="navbar navbar-expand-lg">
                 <div class="container">
-                    <a class="navbar-brand" href="index.html">
+                    <a class="navbar-brand" href="index.php">
                         <i class="">
-                          <img src="images/logo.png" alt="" width="100">
+                          <img src="images/logo.png" alt="Logo Sabanix" width="100">
                         </i>
 
                         <span>Sabanix</span>
                     </a>
 
                     <div class="d-lg-none ms-auto me-4">
-                        <a href="" class="navbar-icon bi-person smoothscroll"></a>
+                        <a href="router.php?c=ClientController&a=connexion" class="navbar-icon bi-person"></a>
                     </div>
     
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -177,9 +174,13 @@ https://templatemo.com/tm-590-topic-listing
                             </li>
 
                             <li class="nav-item">
-                                <a class="nav-link click-scroll" href="#section_2">services</a>
+                                <a class="nav-link click-scroll" href="#section_2">Services</a>
                             </li>
     
+                            <li class="nav-item">
+                                <a class="nav-link" href="views/formation.php">Formations</a>
+                            </li>
+
                             <li class="nav-item">
                                 <a class="nav-link click-scroll" href="#section_3">Comment ça marche ?</a>
                             </li>
@@ -189,34 +190,58 @@ https://templatemo.com/tm-590-topic-listing
                             </li>
     
                             <li class="nav-item">
-                                <a class="nav-link click-scroll" href="#section_5">Contacte</a>
+                                <a class="nav-link click-scroll" href="#section_5">Contact</a>
                             </li>
 
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" id="navbarLightDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">Info</a>
-
-                                <ul class="dropdown-menu dropdown-menu-light" aria-labelledby="navbarLightDropdownMenuLink">
-                                    <li><a class="dropdown-item" href="views/topics-listing.html">Liste de nos produits</a></li>
-
-                                    <li><a class="dropdown-item" href="views/contact.php">Nous contacter</a></li>
-                                </ul>
+                            <li class="nav-item">
+                                <a class="nav-link" href="rdv.php">Rendez-vous</a>
                             </li>
                         </ul>
+
+                        <div class="dropdown">
+                            <a class="navbar-icon bi-person dropdown-toggle" href="#" id="navbarAccountMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false"></a>
+
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarAccountMenu">
+                                <?php if (!empty($_SESSION['user'])): ?>
+                                    <li><span class="dropdown-item-text fw-bold">Bonjour, <?php echo htmlspecialchars($_SESSION['user']['nom'], ENT_QUOTES, 'UTF-8'); ?></span></li>
+                                    <li><a class="dropdown-item" href="views/mes-souscriptions.php">Mes souscriptions</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="router.php?c=ClientController&a=deconnexion">Déconnexion</a></li>
+                                <?php else: ?>
+                                    <li><a class="dropdown-item" href="router.php?c=ClientController&a=inscription">Créer un compte</a></li>
+                                    <li><a class="dropdown-item" href="router.php?c=ClientController&a=connexion">Connexion</a></li>
+                                <?php endif; ?>
+                            </ul>
+                        </div>
                         </div>
                 </div>
             </nav>
+
+            <?php if (!empty($_SESSION['success_message'])): ?>
+                <div class="container mt-3">
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <?php echo htmlspecialchars($_SESSION['success_message'], ENT_QUOTES, 'UTF-8'); ?>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+                    </div>
+                </div>
+                <?php unset($_SESSION['success_message']); ?>
+            <?php endif; ?>
             
 
             <section class="hero-section d-flex justify-content-center align-items-center" id="section_1">
                 <div class="container">
                     <div class="row">
 
-                        <div class="col-lg-8 col-12 mx-auto">
-                            <h1 class="text-white text-center">Bienvenu a Sabanix</h1>
+                        <div class="col-lg-8 col-12 mx-auto text-center">
+                            <h1 class="text-white text-center"></h1>
 
                             <h6 class="text-center">Entreprise de services numériques (ESN) spécialisée en développement d’applications et solutions informatiques.</h6>
-
-                            
+                              <h6 class="text-center">Entreprise de services numériques (ESN) spécialisée en développement d’applications et solutions informatiques.</h6>
+                              <h6 class="text-center">Entreprise de services numériques (ESN) spécialisée en développement d’applications et solutions informatiques.</h6>
+                            <div class="mt-4 d-flex flex-wrap justify-content-center gap-3">
+                                <a href="views/formation.php" class="btn custom-btn">Nos formations</a>
+                                <a href="rdv.php" class="btn custom-btn custom-border-btn">Prendre rendez-vous</a>
+                            </div>
                         </div>
 
                     </div>
@@ -253,22 +278,16 @@ https://templatemo.com/tm-590-topic-listing
 
                                     <div class="custom-block-overlay-text d-flex">
                                         <div>
-                                            <h5 class="text-white mb-2">Bienvenu</h5>
+                                            <h5 class="text-white mb-2">Qui sommes-nous ?</h5>
 
-                                            <p class="text-white">Du logiciel au matériel, nous assurons.</p>
-                                             <p class="text-white">Qui sommes-nous ?
-
-Nous sommes une entreprise innovante spécialisée dans le développement d’applications web et mobiles, la création de solutions informatiques sur mesure, et la vente de matériel informatique. Notre objectif est de vous fournir des services numériques complets et fiables, adaptés à vos besoins professionnels et personnels..</p>
-                                               <br>
-                                               <br>
-                                            
+                                            <p class="text-white">Nous sommes une entreprise innovante spécialisée dans le développement d’applications web et mobiles, la création de solutions informatiques sur mesure, et la vente de matériel informatique. Notre objectif est de vous fournir des services numériques complets et fiables, adaptés à vos besoins professionnels et personnels.</p>
                                         </div>
 
                                         <span class="badge bg-finance rounded-pill ms-auto">25</span>
                                     </div>
 
                                     <div class="social-share d-flex">
-                                        <p class="text-white me-4">Nos sites </p>
+                                        <p class="text-white me-4">Suivez-nous </p>
 
                                         <ul class="social-icon">
                                             <li class="social-icon-item">
@@ -277,7 +296,8 @@ Nous sommes une entreprise innovante spécialisée dans le développement d’ap
 
                                             <li class="social-icon-item">
                                                 <a href="#" class="social-icon-link bi-facebook"></a>
-                                            
+                                            </li>
+                                        </ul>
                                     </div>
 
                                     <div class="section-overlay"></div>
@@ -292,11 +312,10 @@ Nous sommes une entreprise innovante spécialisée dans le développement d’ap
 
             <section class="explore-section section-padding" id="section_2">
                 <div class="container">
-
+                    <div class="row">
                         <div class="col-12 text-center">
-                            <h2 class="mb-4">services</h1>
+                            <h2 class="mb-4">Nos services</h2>
                         </div>
-
                     </div>
                 </div>
 
@@ -316,10 +335,9 @@ Nous sommes une entreprise innovante spécialisée dans le développement d’ap
                             </li>
 
                             <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="music-tab" data-bs-toggle="tab" data-bs-target="#music-tab-pane" type="button" role="tab" aria-controls="music-tab-pane" aria-selected="false">Mise a jour et corrections</button>
+                                <button class="nav-link" id="music-tab" data-bs-toggle="tab" data-bs-target="#music-tab-pane" type="button" role="tab" aria-controls="music-tab-pane" aria-selected="false">Mise à jour et corrections</button>
                             </li>
-                             
-                              </li>
+
                              <li class="nav-item" role="presentation">
                                 <button class="nav-link" id="education-tab" data-bs-toggle="tab" data-bs-target="#education-tab-pane" type="button" role="tab" aria-controls="education-tab-pane" aria-selected="false">Maintenance</button>
                             </li>
@@ -378,9 +396,9 @@ Nous sommes une entreprise innovante spécialisée dans le développement d’ap
                                               
                                                     <div class="d-flex">
                                                         <div>
-                                                            <h5 class="mb-2">Destop</h5>
+                                                            <h5 class="mb-2">Desktop</h5>
 
-                                                                <p class="mb-0">creation d'application pour ordinateurs</p>
+                                                                <p class="mb-0">Création d'applications pour ordinateurs</p>
                                                         </div>
 
                                                         <span class="badge bg-design rounded-pill ms-auto">100</span>
@@ -473,14 +491,14 @@ Nous sommes une entreprise innovante spécialisée dans le développement d’ap
                                         <div class="col-lg-6 col-md-6 col-12">
                                             <div class="custom-block custom-block-overlay">
                                                 <div class="d-flex flex-column h-100">
-                                                    <img src="images/businesswoman-using-tablet-analysis-graph-company-finance-strategy-statistics-success-concept-planning-future-office-room.jpg" class="custom-block-image img-fluid" alt="">
+                                                    <img src="images/businesswoman-using-tablet-analysis.jpg" class="custom-block-image img-fluid" alt="Vente de matériel informatique">
 
                                                     <div class="custom-block-overlay-text d-flex">
                                                         <div>
                                                             <h5 class="text-white mb-2">Sabanix</h5>
 
-                                                            <p class="text-white">Nous vandons aussi les composant de materiel informatique tel que telephone ordinateur et autre</p>
-                                                            <a href="" class="btn custom-btn mt-2 mt-lg-3">Voir plus</a>
+                                                            <p class="text-white">Nous vendons aussi des composants de matériel informatique tels que téléphones, ordinateurs et autres.</p>
+                                                            <a href="rdv.php" class="btn custom-btn mt-2 mt-lg-3">Voir plus</a>
                                                         </div>
 
                                                         <span class="badge bg-finance rounded-pill ms-auto">25</span>
@@ -534,13 +552,13 @@ Nous sommes une entreprise innovante spécialisée dans le développement d’ap
                                         <div class="col-lg-6 col-md-6 col-12">
                                             <div class="custom-block custom-block-overlay">
                                                 <div class="d-flex flex-column h-100">
-                                                    <img src="images/businesswoman-using-tablet-analysis-graph-company-finance-strategy-statistics-success-concept-planning-future-office-room.jpg" class="custom-block-image img-fluid" alt="">
+                                                    <img src="images/rear-view-young-college-student.jpg" class="custom-block-image img-fluid" alt="Formation informatique">
 
                                                     <div class="custom-block-overlay-text d-flex">
                                                         <div>
                                                             <h5 class="text-white mb-2">Sabanix</h5>
 
-                                                            <p class="text-white">Cliquez sur voir plus pour voir nos formations</p>
+                                                            <p class="text-white">Cliquez sur voir plus pour découvrir toutes nos formations</p>
 
                                                             <a href="views/formation.php" class="btn custom-btn mt-2 mt-lg-3">Voir plus</a>
                                                         </div>
@@ -582,7 +600,7 @@ Nous sommes une entreprise innovante spécialisée dans le développement d’ap
                                                 
                                                     <div class="d-flex">
                                                         <div>
-                                                            <h5 class="mb-2">Mise a jour et corrections</h5>
+                                                            <h5 class="mb-2">Mise à jour et corrections</h5>
 
                                                             <p class="mb-0">Actions visant à améliorer un logiciel en corrigeant ses erreurs et en ajoutant de nouvelles fonctionnalités.</p>
                                                         </div>
@@ -606,7 +624,7 @@ Nous sommes une entreprise innovante spécialisée dans le développement d’ap
                                                 
                                                     <div class="d-flex">
                                                         <div>
-                                                            <h5 class="mb-2">Maintenace Logiciels</h5>
+                                                            <h5 class="mb-2">Maintenance Logiciels</h5>
 
                                                             <p class="mb-0">La maintenance logicielle est l’ensemble des actions permettant de corriger, améliorer et mettre à jour un logiciel afin qu’il reste fonctionnel, performant et adapté aux besoins.</p>
                                                         </div>
@@ -624,7 +642,7 @@ Nous sommes une entreprise innovante spécialisée dans le développement d’ap
                                                
                                                     <div class="d-flex">
                                                         <div>
-                                                            <h5 class="mb-2">Maintenace Materiels</h5>
+                                                            <h5 class="mb-2">Maintenance Matériels</h5>
 
                                                             <p class="mb-0">La maintenance matérielle est l’ensemble des actions qui permettent d’entretenir, réparer et mettre à jour les équipements informatiques afin qu’ils restent fonctionnels, fiables et performants.</p>
                                                         </div>
@@ -642,7 +660,10 @@ Nous sommes une entreprise innovante spécialisée dans le développement d’ap
 
                     </div>
                 </div>
-                </li><a href="views/contact.php" class="btn custom-btn mt-2 mt-lg-3">Interesser ? contactez nous</a></a>
+
+                <div class="container text-center mt-5">
+                    <a href="views/contact.php" class="btn custom-btn">Intéressé ? Contactez-nous</a>
+                </div>
             </section>
             
 <section class="timeline-section section-padding" id="section_3">
@@ -810,17 +831,17 @@ Nous sommes une entreprise innovante spécialisée dans le développement d’ap
                             <iframe class="google-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2595.065641062665!2d-122.4230416990949!3d37.80335401520422!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858127459fabad%3A0x808ba520e5e9edb7!2sFrancisco%20Park!5e1!3m2!1sen!2sth!4v1684340239744!5m2!1sen!2sth" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                         </div> -->
 
-                        <div class="col-lg-3 col-md-6 col-12 mb-3 mb-lg- mb-md-0 ms-auto">
+                        <div class="col-lg-3 col-md-6 col-12 mb-3 mb-md-0 ms-auto">
                             <h4 class="mb-3">Bureau central </h4>
 
-                            <p> &amp;, Bouake Gonfreville</p>
+                            <p>Bouaké, Côte d'Ivoire</p>
 
                             <hr>
 
                             <p class="d-flex align-items-center mb-1">
                                 <span class="me-2">Numero</span>
 
-                                <a href="tel: 305-240-9671" class="site-footer-link">
+                                <a href="tel:+2250713698364" class="site-footer-link">
                                     07-13-69-83-64  
                                 </a>
                             </p>
@@ -828,35 +849,11 @@ Nous sommes une entreprise innovante spécialisée dans le développement d’ap
                             <p class="d-flex align-items-center">
                                 <span class="me-2">Email</span>
 
-                                <a href="mailto:info@company.com" class="site-footer-link">
+                                <a href="mailto:sabanix0.1@gmail.com" class="site-footer-link">
                                     sabanix0.1@gmail.com
                                 </a>
                             </p>
                         </div>
-
-                        <!-- <div class="col-lg-3 col-md-6 col-12 mx-auto">
-                            <h4 class="mb-3">Dubai office</h4>
-
-                            <p>Burj Park, Downtown Dubai, United Arab Emirates</p>
-
-                            <hr>
-
-                            <p class="d-flex align-items-center mb-1">
-                                <span class="me-2">Phone</span>
-
-                                <a href="tel: 110-220-3400" class="site-footer-link">
-                                    110-220-3400
-                                </a>
-                            </p>
-
-                            <p class="d-flex align-items-center">
-                                <span class="me-2">Email</span>
-
-                                <a href="mailto:info@company.com" class="site-footer-link">
-                                    info@company.com
-                                </a>
-                            </p>
-                        </div> -->
 
                     </div>
                 </div>
@@ -868,32 +865,36 @@ Nous sommes une entreprise innovante spécialisée dans le développement d’ap
                 <div class="row">
 
                     <div class="col-lg-3 col-12 mb-4 pb-2">
-                        <a class="navbar-brand mb-2" href="index.html">
+                        <a class="navbar-brand mb-2" href="index.php">
                             <i class="">
-                          <img src="images/logo.png" alt="" width="100">
+                          <img src="images/logo.png" alt="Logo Sabanix" width="100">
                         </i>
                             <span>Sabanix</span>
                         </a>
                     </div>
 
                     <div class="col-lg-3 col-md-4 col-6">
-                        <h6 class="site-footer-title mb-3">Resources</h6>
+                        <h6 class="site-footer-title mb-3">Navigation</h6>
 
                         <ul class="site-footer-links">
                             <li class="site-footer-link-item">
-                                <a href="#" class="site-footer-link">Accueil</a>
+                                <a href="index.php" class="site-footer-link">Accueil</a>
                             </li>
 
                             <li class="site-footer-link-item">
-                                <a href="#" class="site-footer-link">Comment ça marche</a>
+                                <a href="index.php#section_3" class="site-footer-link">Comment ça marche</a>
                             </li>
 
                             <li class="site-footer-link-item">
-                                <a href="#" class="site-footer-link">FAQs</a>
+                                <a href="views/formation.php" class="site-footer-link">Formations</a>
                             </li>
 
                             <li class="site-footer-link-item">
-                                <a href="#" class="site-footer-link">Contacte</a>
+                                <a href="rdv.php" class="site-footer-link">Rendez-vous</a>
+                            </li>
+
+                            <li class="site-footer-link-item">
+                                <a href="index.php#section_5" class="site-footer-link">Contact</a>
                             </li>
                         </ul>
                     </div>
@@ -902,34 +903,22 @@ Nous sommes une entreprise innovante spécialisée dans le développement d’ap
                         <h6 class="site-footer-title mb-3">Information</h6>
 
                         <p class="text-white d-flex mb-1">
-                            <a href="tel: 305-240-9671" class="site-footer-link">
-                                <!-- 305-240-9671 -->
+                            <a href="tel:+2250713698364" class="site-footer-link">
+                                07-13-69-83-64
                             </a>
                         </p>
 
                         <p class="text-white d-flex">
-                            <a href="mailto:info@company.com" class="site-footer-link">
+                            <a href="mailto:sabanix0.1@gmail.com" class="site-footer-link">
                                 sabanix0.1@gmail.com
                             </a>
                         </p>
                     </div>
 
                     <div class="col-lg-3 col-md-4 col-12 mt-4 mt-lg-0 ms-auto">
-                        <div class="dropdown">
-                           <p>Innovant. Efficace. Puissant.</p>
+                        <p>Innovant. Efficace. Puissant.</p>
 
-                            <ul class="dropdown-menu">
-                                <!-- <li><button class="dropdown-item" type="button">Thai</button></li>
-
-                                <li><button class="dropdown-item" type="button">Myanmar</button></li>
-
-                                <li><button class="dropdown-item" type="button">Arabic</button></li> -->
-                            </ul>
-                        </div>
-
-                        <!-- <p class="copyright-text mt-lg-5 mt-4">Copyright © 2048 Topic Listing Center. All rights reserved.
-                        <br><br>Design: <a rel="nofollow" href="https://templatemo.com" target="_blank">TemplateMo</a> Distribution <a href="https://themewagon.com">ThemeWagon</a></p> -->
-                        
+                        <p class="copyright-text mt-3">Copyright © <?php echo date('Y'); ?> Sabanix. Tous droits réservés.</p>
                     </div>
 
                 </div>

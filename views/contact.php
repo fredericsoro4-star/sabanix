@@ -128,12 +128,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Prendre rendez-vous — Sabanix</title>
+    <title>Contact — Sabanix</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
     <link href="../css/bootstrap.min.css" rel="stylesheet">
     <link href="../css/bootstrap-icons.css" rel="stylesheet">
     <link href="../css/templatemo-topic-listing.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
 
     <style>
         :root {
@@ -322,12 +323,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg">
         <div class="container">
-            <a class="navbar-brand" href="index.html">
-                <i class=""><img src="../images/logo.png" alt="" width="80"></i>
+            <a class="navbar-brand" href="../index.php">
+                <i class=""><img src="../images/logo.png" alt="Logo Sabanix" width="80"></i>
                 <span>Sabanix</span>
             </a>
             <div class="d-lg-none ms-auto me-4">
-                <a href="#top" class="navbar-icon bi-person smoothscroll"></a>
+                <a href="../router.php?c=ClientController&a=connexion" class="navbar-icon bi-person"></a>
             </div>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                     data-bs-target="#navbarNav" aria-controls="navbarNav"
@@ -336,10 +337,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-lg-5 me-lg-auto">
-                    <li class="nav-item"><a class="nav-link" href="topics-listing.html">Liste de nos services</a></li>
-                    
+                    <li class="nav-item"><a class="nav-link" href="../index.php">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.php#section_2">Nos services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="formation.php">Formations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../rdv.php">Rendez-vous</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.php">Contact</a></li>
                 </ul>
-                
             </div>
         </div>
     </nav>
@@ -351,14 +354,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <!-- Panneau gauche -->
             <div class="rdv-left">
                 <div>
-                    <a href="index.html" class="brand">
-                        <img src="../images/logo.png" alt="Sabanix">
+                    <a href="../index.php" class="brand">
+                        <img src="../images/logo.png" alt="Logo Sabanix">
                         Sabanix
                     </a>
 
-                    <span class="badge-accent">Rendez-vous</span>
+                    <span class="badge-accent">Contact</span>
 
-                    <h2 style="margin-top:18px;">Prenons<br>rendez-vous<br>ensemble.</h2>
+                    <h2 style="margin-top:18px;">Contactons-nous<br>ensemble.</h2>
                     <p class="intro">Remplissez le formulaire et notre équipe vous contactera rapidement pour confirmer votre créneau.</p>
 
                     <ul class="info-list">
@@ -366,12 +369,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <div class="ico"><i class="bi bi-geo-alt-fill"></i></div>
                             <div>
                                 <strong>Notre adresse</strong>
-                                Bay St &amp; Larkin St, San Francisco, CA 94109
+                                Bouaké, Côte d'Ivoire
                             </div>
                         </li>
                         <li>
                             <div class="ico"><i class="bi bi-telephone-fill"></i></div>
-                            <div><strong>Téléphone</strong>305-240-9671</div>
+                            <div><strong>Téléphone</strong>07-13-69-83-64</div>
                         </li>
                         <li>
                             <div class="ico"><i class="bi bi-envelope-fill"></i></div>
@@ -463,7 +466,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </form>
 
                 <div class="footer-note">
-                    Des questions ? <a href="views/contact.php">Contactez-nous</a>
+                    Vous préférez un échange direct ? <a href="../rdv.php">Prenez rendez-vous</a>
                 </div>
             </div>
 
@@ -475,23 +478,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="container">
             <div class="row">
                 <div class="col-lg-3 col-12 mb-4 pb-2">
-                    <a class="navbar-brand mb-2" href="index.html">
-                        <i class="bi-back"></i><span>Sabanix</span>
+                    <a class="navbar-brand mb-2" href="../index.php">
+                        <i class=""><img src="../images/logo.png" alt="Logo Sabanix" width="60"></i><span>Sabanix</span>
                     </a>
                 </div>
                 <div class="col-lg-3 col-md-4 col-6">
-                    <h6 class="site-footer-title mb-3">Resources</h6>
+                    <h6 class="site-footer-title mb-3">Navigation</h6>
                     <ul class="site-footer-links">
-                        <li class="site-footer-link-item"><a href="#" class="site-footer-link">Accueil</a></li>
-                        <li class="site-footer-link-item"><a href="#" class="site-footer-link">Comment ça marche</a></li>
-                        <li class="site-footer-link-item"><a href="#" class="site-footer-link">FAQs</a></li>
-                        <li class="site-footer-link-item"><a href="#" class="site-footer-link">Contact</a></li>
+                        <li class="site-footer-link-item"><a href="../index.php" class="site-footer-link">Accueil</a></li>
+                        <li class="site-footer-link-item"><a href="formation.php" class="site-footer-link">Formations</a></li>
+                        <li class="site-footer-link-item"><a href="../rdv.php" class="site-footer-link">Rendez-vous</a></li>
+                        <li class="site-footer-link-item"><a href="contact.php" class="site-footer-link">Contact</a></li>
                     </ul>
                 </div>
                 <div class="col-lg-3 col-md-4 col-6 mb-4 mb-lg-0">
                     <h6 class="site-footer-title mb-3">Information</h6>
                     <p class="text-white d-flex mb-1">
-                        <a href="tel:3052409671" class="site-footer-link">305-240-9671</a>
+                        <a href="tel:+2250713698364" class="site-footer-link">07-13-69-83-64</a>
                     </p>
                     <p class="text-white d-flex">
                         <a href="mailto:sabanix0.1@gmail.com" class="site-footer-link">sabanix0.1@gmail.com</a>
@@ -499,6 +502,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
                 <div class="col-lg-3 col-md-4 col-12 mt-4 mt-lg-0 ms-auto">
                     <p>Innovant. Efficace. Puissant.</p>
+                    <p class="copyright-text mt-2">Copyright © <?php echo date('Y'); ?> Sabanix. Tous droits réservés.</p>
                 </div>
             </div>
         </div>
